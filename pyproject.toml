@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "langchain-community>=0.4.2",
     "langchain-groq>=1.2.1",
     "pydantic-settings>=2.16.4",
+    "pypdf>=7.4.2",
 ]
 
