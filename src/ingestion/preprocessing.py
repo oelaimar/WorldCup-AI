@@ -8,9 +8,10 @@ def clean_text(text: str) -> str:
     text = re.sub(r" +\n", "\n", text)
     # collapse repeated spaces
     text = re.sub(r" +", " ", text)
-
-    text = re.sub(r"\n(?!\d+\.\d+|ARTICLE|[a-z]\)|•)", " ", text)
-
+    # NEW: add a blank line after each article title
+    text = re.sub(r"(?m)^(ARTICLE \d+:[^a-z\n]*(?:\n[^a-z\n]+)*)\n", r"\1\n\n", text)
+    # CHANGED: join broken lines, but never across a blank line
+    text = re.sub(r"(?<!\n)\n(?!\n|\d+\.\d+|ARTICLE|[a-z]\)|•)", " ", text)
     return text
 
 def clean_documents(docs: list[Document]) -> list[Document]:
@@ -20,3 +21,28 @@ def clean_documents(docs: list[Document]) -> list[Document]:
         if not re.match(r"[IVX]+ ?\.", doc.page_content):
             cleaned.append(doc)
     return cleaned
+
+def split_by_article(docs: list[Document]) -> list[Document]:
+    result = []
+    number, title = None, None
+
+    for doc in docs:
+        parts = re.split(r"(?m)^(?=ARTICLE \d+:)", doc.page_content)
+        for part in parts:
+            if not part.strip():        # ignore empty pieces
+                continue
+            # 1. use re.match to see if part starts with an article heading
+            match = re.match(r"ARTICLE (\d+): (.+)", part)
+            if match:
+            # 2. if it does, update number and title
+                number = match.group(1)
+                title = match.group(2).strip()
+
+            result.append(
+                Document(
+                    page_content=part.strip(),
+                    metadata={**doc.metadata, "article_number" : number, "article_title" : title}
+                )
+            )
+            # 3. append a new Document with this text and metadata
+    return result
