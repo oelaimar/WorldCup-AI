@@ -1,0 +1,10 @@
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env")
+    
+    groq_api_key: SecretStr
+    llm_model: str = "openai/gpt-oss-20b"
+    llm_temperature: float = 0.0
+    
