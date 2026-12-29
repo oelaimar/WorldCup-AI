@@ -34,3 +34,14 @@ flowchart TD
 **Why this model:** It accepts up to 512 tokens, more than the other models compared, so a rule can stay with its conditions. It is also small enough to run on a normal PC, and it is made for English text retrieval.
 
 **Models compared:** all-MiniLM-L6-v2 (256 tokens), all-mpnet-base-v2 (384 tokens).
+
+## Evaluation metrics
+
+### Retrieval
+- **Context Precision:** checks that relevant chunks are ranked above irrelevant ones.
+- **Context Recall:** checks that the retrieved chunks contain everything needed for the expected answer.
+
+### Generation
+- **Faithfulness:** checks that every claim in the answer is supported by the retrieved context.
+- **Answer Relevancy:** checks that the answer actually addresses the question.
+- **Answer Correctness:** compares the answer with the expected answer.
