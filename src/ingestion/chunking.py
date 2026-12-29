@@ -9,4 +9,19 @@ def chunk_documents(docs: list[Document]) -> list[Document]:
         chunk_size=400,
         chunk_overlap=50,
     )
-    return splitter.split_documents(docs)
+    result = []
+    for chunk in splitter.split_documents(docs):
+        text = chunk.page_content
+        starts_with_title = text.startswith("ARTICLE")
+
+        # a title alone is one single line
+        if starts_with_title and "\n" not in text:
+            continue   # skip this chunk
+
+        if not starts_with_title:
+            number = chunk.metadata["article_number"]
+            title = chunk.metadata["article_title"]
+            chunk.page_content = f"ARTICLE {number}: {title}\n" + text
+
+        result.append(chunk)
+    return result

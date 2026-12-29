@@ -4,13 +4,15 @@ from langchain_core.documents import Document
 def clean_text(text: str) -> str:
     # remove the page number at the start
     text = re.sub(r"^\d+\n", "", text)
+    # remove the running header: section name, Roman number, page number
+    text = re.sub(r"\A(?:[^\n]*[a-z][^\n]*\n){1,2}[IVX]+ ?\. *\n\d+ *\n", "", text)
     # remove spaces just before a line break
     text = re.sub(r" +\n", "\n", text)
     # collapse repeated spaces
     text = re.sub(r" +", " ", text)
-    # NEW: add a blank line after each article title
+    # add a blank line after each article title
     text = re.sub(r"(?m)^(ARTICLE \d+:[^a-z\n]*(?:\n[^a-z\n]+)*)\n", r"\1\n\n", text)
-    # CHANGED: join broken lines, but never across a blank line
+    # join broken lines, but never across a blank line
     text = re.sub(r"(?<!\n)\n(?!\n|\d+\.\d+|ARTICLE|[a-z]\)|•)", " ", text)
     return text
 
@@ -38,11 +40,11 @@ def split_by_article(docs: list[Document]) -> list[Document]:
                 number = match.group(1)
                 title = match.group(2).strip()
 
+            # 3. append a new Document with this text and metadata
             result.append(
                 Document(
                     page_content=part.strip(),
                     metadata={**doc.metadata, "article_number" : number, "article_title" : title}
                 )
             )
-            # 3. append a new Document with this text and metadata
     return result
