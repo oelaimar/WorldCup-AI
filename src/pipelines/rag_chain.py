@@ -24,6 +24,10 @@ def build_chain(settings: Settings) -> Runnable:
         answer = generate.invoke(
             {"context": format_docs(docs), "question": inputs["question"]}
         )
+
+        if REFUSAL_MESSAGE in answer:
+            return {"answer": REFUSAL_MESSAGE, "sources": [], "contexts": [doc.page_content for doc in docs]}
+           
         return {
             "answer": answer,
             "sources": format_sources(docs),
