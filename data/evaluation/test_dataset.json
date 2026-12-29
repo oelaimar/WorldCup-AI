@@ -28,5 +28,41 @@
     "expected_answer": "The regulations do not contain this information.",
     "expected_articles": [],
     "answerable": false
+  },
+    {
+    "question": "How long before kick-off must teams submit their start list?",
+    "expected_answer": "At least 90 minutes before kick-off.",
+    "expected_articles": ["32"],
+    "answerable": true
+  },
+  {
+    "question": "How many substitutes may a team use in a match?",
+    "expected_answer": "A maximum of five substitutes, plus one additional permanent concussion substitution.",
+    "expected_articles": ["36"],
+    "answerable": true
+  },
+  {
+    "question": "When must a team arrive in the host country?",
+    "expected_answer": "No later than five days before its first group match in that host country.",
+    "expected_articles": ["18"],
+    "answerable": true
+  },
+  {
+    "question": "If a match is abandoned because of force majeure after kick-off, is it replayed from the start?",
+    "expected_answer": "No. It restarts at the minute where play stopped, with the same score.",
+    "expected_articles": ["6"],
+    "answerable": true
+  },
+  {
+    "question": "What is the first criterion to separate teams with equal points in a group?",
+    "expected_answer": "The most points obtained in the group matches between the teams concerned.",
+    "expected_articles": ["13"],
+    "answerable": true
+  },
+  {
+    "question": "How much does a ticket for the final cost?",
+    "expected_answer": "The regulations do not contain this information.",
+    "expected_articles": [],
+    "answerable": false
   }
 ]
