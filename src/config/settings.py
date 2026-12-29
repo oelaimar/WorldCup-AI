@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     collection_name: str = "fwc26_regulations"
     embedding_model: str = "BAAI/bge-small-en-v1.5"
 
-    top_k: int = 5
+    top_k: int = 4
 
     groq_api_key: SecretStr
     llm_model: str = "openai/gpt-oss-20b"
