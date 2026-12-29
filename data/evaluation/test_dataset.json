@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How many teams take part in the FIFA World Cup 26?",
+    "expected_answer": "48 teams.",
+    "expected_articles": ["11"],
+    "answerable": true
+  },
+  {
+    "question": "What happens if a player receives two yellow cards in two different matches?",
+    "expected_answer": "The player is automatically suspended for the team's next match.",
+    "expected_articles": ["10"],
+    "answerable": true
+  },
+  {
+    "question": "How long is extra time?",
+    "expected_answer": "Two periods of 15 minutes each.",
+    "expected_articles": ["14"],
+    "answerable": true
+  },
+  {
+    "question": "How many players can be on a team's final release list?",
+    "expected_answer": "At least 23 and at most 26 players, including at least three goalkeepers.",
+    "expected_articles": ["24"],
+    "answerable": true
+  },
+  {
+    "question": "Who will win the FIFA World Cup 26?",
+    "expected_answer": "The regulations do not contain this information.",
+    "expected_articles": [],
+    "answerable": false
+  }
+]
