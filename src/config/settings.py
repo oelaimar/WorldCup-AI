@@ -13,4 +13,6 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr
     llm_model: str = "openai/gpt-oss-20b"
     llm_temperature: float = 0.0
+
+    distance_threshold: float = 0.4
     
