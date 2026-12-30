@@ -11,7 +11,7 @@ def main() -> None:
 
     while True:
         question = input("\nQuestion: ").strip()
-        if question.lower == "exit":
+        if question.lower() == "exit":
             break
         if not question:
             continue

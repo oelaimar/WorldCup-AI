@@ -12,7 +12,7 @@ from ragas.metrics import (
 from src.config.settings import Settings
 from src.evaluation.dataset import load_dataset
 from src.pipelines.rag_chain import build_chain
-from src.generation.llm import get_llm, get_judge
+from src.generation.llm import get_llm
 from src.embeddings.embedding_model import get_embeddings
 
 def collect_results(settings: Settings) -> list[dict]:
@@ -49,7 +49,7 @@ def run_evaluation(settings: Settings) -> None:
             ResponseRelevancy(strictness=1),
             AnswerCorrectness(),
         ],
-        llm=LangchainLLMWrapper(get_judge(settings)),
+        llm=LangchainLLMWrapper(get_llm(settings)),
         embeddings=LangchainEmbeddingsWrapper(get_embeddings(settings)),
         run_config=RunConfig(max_workers=1, timeout=300)
     )

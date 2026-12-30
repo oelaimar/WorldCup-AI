@@ -12,9 +12,6 @@ class Settings(BaseSettings):
 
     gemini_api_key: SecretStr
     gemini_model: str = "gemini-3.5-flash-lite"
-
-    groq_api_key: SecretStr
-    llm_model: str = "openai/gpt-oss-120b"
     llm_temperature: float = 0.0
 
     distance_threshold: float = 0.4

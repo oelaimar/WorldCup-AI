@@ -1,3 +1,43 @@
+# WorldCup AI
+
+A RAG assistant that answers questions in English about the FIFA World Cup 26 regulations. It cites the article and page, and refuses to answer when the regulations don't contain the information.
+
+## Installation
+
+Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), a Groq API key and a Gemini API key.
+
+```powershell
+git clone <your-repository-url>
+cd WorldCup-AI
+uv sync
+```
+
+Place the regulations PDF at `data/raw/FWC26_regulations_EN.pdf` (not included in the repository).
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill in the values:
+
+| Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Key for the model that answers questions |
+| `LLM_MODEL` | Answering model, `openai/gpt-oss-120b` |
+| `LLM_TEMPERATURE` | `0`, for consistent answers |
+| `GEMINI_API_KEY` | Key for the evaluation judge |
+| `GEMINI_MODEL` | Judge model, `gemini-3.5-flash-lite` |
+
+Retrieval settings (`top_k = 4`, `distance_threshold = 0.40`) are in `src/config/settings.py`.
+
+## Usage
+
+```powershell
+uv run python -m src.ingestion.indexing    # build the vector database (once)
+uv run python main.py                      # ask questions, type "exit" to quit
+uv run python -m src.evaluation.evaluator  # run the RAGAS evaluation
+```
+
+The evaluator reuses the answers saved in `results/collected.json`. Delete that file after changing the prompt, the model or the retrieval settings.
+
 ## Architecture
 
 ```mermaid
