@@ -18,8 +18,9 @@ def main() -> None:
 
         result = chain.invoke(question)
         print(f"\nAnswer: {result['answer']}")
-        for source in result["sources"]:
-            print(f"  - {source}")
-
+        if result["sources"]:
+            print("Passages consulted:")
+            for source in result["sources"]:
+                print(f"  - {source}")
 if __name__ == "__main__":
     main()
