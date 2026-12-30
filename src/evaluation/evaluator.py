@@ -4,11 +4,8 @@ from pathlib import Path
 from ragas import EvaluationDataset, RunConfig, evaluate
 from ragas.embeddings import LangchainEmbeddingsWrapper
 from ragas.llms import LangchainLLMWrapper
-from ragas.metrics import (
-    AnswerCorrectness, Faithfulness, LLMContextPrecisionWithReference,
-    LLMContextRecall, ResponseRelevancy,
-)
 
+from src.evaluation.metrics import get_metrics
 from src.config.settings import Settings
 from src.evaluation.dataset import load_dataset
 from src.pipelines.rag_chain import build_chain
@@ -42,13 +39,7 @@ def run_evaluation(settings: Settings) -> None:
 
     result = evaluate(
         dataset=dataset,
-        metrics=[
-            LLMContextPrecisionWithReference(),
-            LLMContextRecall(),
-            Faithfulness(),
-            ResponseRelevancy(strictness=1),
-            AnswerCorrectness(),
-        ],
+        metrics=get_metrics(),
         llm=LangchainLLMWrapper(get_llm(settings)),
         embeddings=LangchainEmbeddingsWrapper(get_embeddings(settings)),
         run_config=RunConfig(max_workers=1, timeout=300)
