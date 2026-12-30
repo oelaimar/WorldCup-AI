@@ -85,6 +85,20 @@ flowchart TD
 - **Answer Relevancy:** checks that the answer actually addresses the question.
 - **Answer Correctness:** compares the answer with the expected answer.
 
+## Metric calculation
+
+Each score is from 0 to 1, averaged over the questions.
+
+- **Context Precision:** precision at the rank of each relevant chunk, averaged.
+- **Context Recall:** claims of the expected answer supported by the context / all its claims.
+- **Faithfulness:** claims of the answer supported by the context / all its claims.
+- **Answer Relevancy:** similarity between the real question and a question generated from the answer.
+- **Answer Correctness:** 75% F1 score on matching claims + 25% semantic similarity.
+
+## Text splitting strategy
+
+The text is first split by article, to keep each rule with its number and title. Long articles are then split by paragraph, line and word, in that order. The 50-token overlap keeps context across a cut. Continuation chunks repeat the article title.
+
 ## Results
 
 Evaluated with RAGAS on 9 answerable questions (answering and judge model: gemini-3.5-flash-lite).
