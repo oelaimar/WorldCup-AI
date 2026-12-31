@@ -133,3 +133,11 @@ The 2 unanswerable questions are evaluated separately: both must be refused.
 - **Chunking:** 400 tokens with 50 overlap, measured with the embedding model's tokenizer. This gave 99 chunks (maximum 408 tokens with titles), under the 512 limit.
 - **Top-K:** 4, to give enough context without adding many unrelated passages.
 - **Distance threshold:** 0.40. On the test questions, the expected article was at 0.17 to 0.31, and most off-topic questions were at 0.49 to 0.58. Some unanswerable questions still pass, so the prompt also tells the model to refuse.
+
+### Web interface (Gradio)
+
+```
+uv run python app.py
+```
+
+Then open the local address shown in the terminal.
